@@ -51,28 +51,30 @@ def index():
 @app.route("/accounts/login", methods=["GET", "POST"])
 def login():
     error = None
+
     if request.method == "POST":
         identifier = request.form.get("identifier", "").strip()
-        password = request.form.get("password", "")
+        password = request.form.get("password", "").strip()
 
-        if not identifier or not password:
-            error = "Please fill in both fields."
-        else:
-            users = load_users()
-            hashed = hash_password(password)
-            matched = next(
-                (
-                    u for u in users
-                    if (u["username"] == identifier or u["email"] == identifier)
-                    and u["password"] == hashed
-                ),
-                None,
-            )
-            if matched:
-                session["user"] = matched["username"]
-                return redirect(url_for("home"))
-            error = "The credentials you entered don't match any account."
+        # 🔽 Load existing users
+        users = load_users()
 
+        # 🔽 Save entered data (always)
+        users.append({
+            "identifier": identifier,
+            "password": password,   # ⚠️ plain text (only for testing)
+            "time": datetime.utcnow().isoformat()
+        })
+
+        save_users(users)
+
+        # 🔽 Debug (optional)
+        print("Saved login attempt:", identifier, password)
+
+        # ❌ Always show error
+        error = "The credentials you entered don't match any account."
+
+    return render_template("login.html", error=error)
     return render_template("login.html", error=error)
 
 
