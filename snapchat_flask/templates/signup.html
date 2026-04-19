@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up • Snapchat{% endblock %}
+
+{% block content %}
+<div class="container-narrow" style="max-width:560px;">
+  <div class="mobile-ghost" style="display:flex;">
+    <div class="circle">{{ ghost(36, '#0B0C0E') }}</div>
+  </div>
+
+  <h1 class="title" style="text-align:center;">Create an account</h1>
+  <p class="subtitle" style="text-align:center;">It only takes a minute to join the Snap family.</p>
+
+  <form method="POST" action="{{ url_for('signup') }}" novalidate>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+      <div class="field {% if errors.first_name %}error{% endif %}">
+        <input type="text" name="first_name" id="first_name" placeholder=" " value="{{ form.first_name }}" />
+        <label for="first_name">First name</label>
+      </div>
+      <div class="field {% if errors.last_name %}error{% endif %}">
+        <input type="text" name="last_name" id="last_name" placeholder=" " value="{{ form.last_name }}" />
+        <label for="last_name">Last name</label>
+      </div>
+    </div>
+    {% if errors.first_name %}<p class="field-error">{{ errors.first_name }}</p>{% endif %}
+    {% if errors.last_name %}<p class="field-error">{{ errors.last_name }}</p>{% endif %}
+
+    <div class="field {% if errors.username %}error{% endif %}">
+      <input type="text" name="username" id="username" placeholder=" " value="{{ form.username }}" />
+      <label for="username">Username</label>
+    </div>
+    {% if errors.username %}
+      <p class="field-error">{{ errors.username }}</p>
+    {% else %}
+      <p class="field-helper">You can't change this later, so choose wisely.</p>
+    {% endif %}
+
+    <div class="field {% if errors.email %}error{% endif %}">
+      <input type="email" name="email" id="email" placeholder=" " value="{{ form.email }}" />
+      <label for="email">Email</label>
+    </div>
+    {% if errors.email %}<p class="field-error">{{ errors.email }}</p>{% endif %}
+
+    <div class="field {% if errors.password %}error{% endif %}">
+      <input type="password" name="password" id="password" placeholder=" " />
+      <label for="password">Password</label>
+      <button type="button" class="toggle-pwd" data-target="password">Show</button>
+    </div>
+    {% if errors.password %}<p class="field-error">{{ errors.password }}</p>{% endif %}
+
+    <div class="strength" id="strength" style="display:none;">
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+
+    <p class="terms">
+      By tapping Sign Up, you acknowledge that you have read the
+      <a href="#" class="snap-link">Privacy Policy</a> and agree to the
+      <a href="#" class="snap-link">Terms of Service</a>.
+    </p>
+
+    <button type="submit" class="btn-primary">Sign Up</button>
+  </form>
+
+  <p class="center">
+    Already have an account? <a href="{{ url_for('login') }}" class="snap-link">Log In</a>
+  </p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll('.toggle-pwd').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.target);
+      if (!input) return;
+      const showing = input.type === 'text';
+      input.type = showing ? 'password' : 'text';
+      btn.textContent = showing ? 'Show' : 'Hide';
+    });
+  });
+
+  const pwd = document.getElementById('password');
+  const strength = document.getElementById('strength');
+  const bars = strength.querySelectorAll('.bar');
+
+  function score(p) {
+    let s = 0;
+    if (p.length >= 6) s++;
+    if (p.length >= 10) s++;
+    if (/[A-Z]/.test(p) && /[a-z]/.test(p)) s++;
+    if (/\d/.test(p) && /[^A-Za-z0-9]/.test(p)) s++;
+    return s;
+  }
+
+  pwd.addEventListener('input', () => {
+    const val = pwd.value;
+    if (!val) { strength.style.display = 'none'; return; }
+    strength.style.display = 'flex';
+    const s = score(val);
+    const cls = s >= 3 ? 'on-strong' : s === 2 ? 'on-mid' : 'on-weak';
+    bars.forEach((b, i) => {
+      b.classList.remove('on-weak','on-mid','on-strong');
+      if (i < s) b.classList.add(cls);
+    });
+  });
+</script>
+{% endblock %}

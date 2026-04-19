@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Snapchat{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  {% macro ghost(size=22, color='#0B0C0E') -%}
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="{{ size }}" height="{{ size }}" aria-label="Snap" role="img">
+    <path fill="{{ color }}" d="M50 5c-13.5 0-24.5 10.9-24.5 24.4 0 2 .1 6.1-.2 8.1-.3 1.9-.9 2.6-2.1 2.9-1.1.3-2.5-.3-3.6-.9-.7-.4-2.5-1.2-3.6.6-.9 1.5.1 3.1 2.2 4.3 1.4.8 3.2 1.5 4.8 2.2 1.1.5 1.4 1.1 1 2.2-.6 1.6-2.2 4.7-5.4 7.8-2.1 2-4.5 3.4-6.6 4.1-1.6.5-2 1.3-1.7 2.3.4 1.2 1.7 2 4.5 2.6 1.3.3 1.8 1.3 2 2.4.2 1.2.5 2.2 1.7 2.6 1.4.4 3-.3 4.8-.3 1.7 0 3.4.3 5.1 1 1.6.7 3 1.7 5 3.1 2.3 1.6 5 3.4 9.1 3.4h.4c4.1 0 6.8-1.8 9.1-3.4 2-1.4 3.4-2.4 5-3.1 1.7-.7 3.4-1 5.1-1 1.8 0 3.4.7 4.8.3 1.2-.4 1.5-1.4 1.7-2.6.2-1.1.7-2.1 2-2.4 2.8-.6 4.1-1.4 4.5-2.6.3-1-.1-1.8-1.7-2.3-2.1-.7-4.5-2.1-6.6-4.1-3.2-3.1-4.8-6.2-5.4-7.8-.4-1.1-.1-1.7 1-2.2 1.6-.7 3.4-1.4 4.8-2.2 2.1-1.2 3.1-2.8 2.2-4.3-1.1-1.8-2.9-1-3.6-.6-1.1.6-2.5 1.2-3.6.9-1.2-.3-1.8-1-2.1-2.9-.3-2-.2-6.1-.2-8.1C74.5 15.9 63.5 5 50 5z"/>
+  </svg>
+  {%- endmacro %}
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="{{ url_for('login') }}" class="brand">
+        <span class="brand-badge">{{ ghost(22) }}</span>
+        <span>Snapchat</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#">Spotlight</a>
+        <a href="#">Stories</a>
+        <a href="#">Chat</a>
+        <a href="#">Spectacles</a>
+        <a href="#">Download</a>
+      </nav>
+      <div class="top-actions">
+        {% if session.get('user') %}
+          <a href="{{ url_for('logout') }}" class="btn-outline">Log Out</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn-outline">Log In</a>
+          <a href="{{ url_for('signup') }}" class="btn-dark">Sign Up</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container-narrow" style="padding-top:24px; padding-bottom:0;">
+          {% for category, msg in messages %}
+            <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">Snap Inc.</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">News</a></li>
+            <li><a href="#">Brand Guidelines</a></li>
+            <li><a href="#">Investor Relations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <ul>
+            <li><a href="#">Support</a></li>
+            <li><a href="#">Community Guidelines</a></li>
+            <li><a href="#">Safety Center</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Advertising</h4>
+          <ul>
+            <li><a href="#">Buy Ads</a></li>
+            <li><a href="#">Advertising Policies</a></li>
+            <li><a href="#">Brand Safety</a></li>
+            <li><a href="#">Political Ads Library</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Privacy &amp; Terms</h4>
+          <ul>
+            <li><a href="#">Privacy Center</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Your Privacy Choices</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; {{ 2025 }} Snap Inc. All rights reserved.</span>
+        <button type="button">&#127760; English (US) &#9662;</button>
+      </div>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

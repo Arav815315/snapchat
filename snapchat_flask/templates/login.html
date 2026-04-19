@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Log In • Snapchat{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="login-grid">
+
+    <div class="brand-panel">
+      <div class="yellow-card">
+        <span class="dot d1"></span>
+        <span class="dot d2"></span>
+        <span class="dot d3"></span>
+        <span class="dot d4"></span>
+        <div class="ghost-float">{{ ghost(180, '#0B0C0E') }}</div>
+      </div>
+      <p>Share the moment. Log in to keep the Snap Streaks going with your friends.</p>
+    </div>
+
+    <div class="form-wrap">
+      <div class="mobile-ghost">
+        <div class="circle">{{ ghost(36, '#0B0C0E') }}</div>
+      </div>
+
+      <h1 class="title">Log in to Snapchat</h1>
+      <p class="subtitle">
+        By tapping Log In, you agree to Snap's
+        <a href="#" class="snap-link">Terms of Service</a> and acknowledge that you have read our
+        <a href="#" class="snap-link">Privacy Policy</a>.
+      </p>
+
+      {% if error %}
+        <div class="alert alert-error" style="margin-top:16px;">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('login') }}" novalidate>
+        <div class="field">
+          <input type="text" name="identifier" id="identifier" placeholder=" " autocomplete="username" required />
+          <label for="identifier">Username or email</label>
+        </div>
+
+        <div class="field">
+          <input type="password" name="password" id="password" placeholder=" " autocomplete="current-password" required />
+          <label for="password">Password</label>
+          <button type="button" class="toggle-pwd" data-target="password">Show</button>
+        </div>
+
+        <div class="form-row">
+          <a href="{{ url_for('forgot') }}">Forgot your password?</a>
+        </div>
+
+        <button type="submit" class="btn-primary">Log In</button>
+      </form>
+
+      <div class="divider"><span>OR</span></div>
+
+      <p class="center">
+        Need an account? <a href="{{ url_for('signup') }}" class="snap-link">Sign Up</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll('.toggle-pwd').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.target);
+      if (!input) return;
+      const showing = input.type === 'text';
+      input.type = showing ? 'password' : 'text';
+      btn.textContent = showing ? 'Show' : 'Hide';
+    });
+  });
+</script>
+{% endblock %}

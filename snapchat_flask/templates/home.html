@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Reset Password • Snapchat{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+  <div class="mobile-ghost" style="display:flex;">
+    <div class="circle">{{ ghost(36, '#0B0C0E') }}</div>
+  </div>
+
+  <h1 class="title" style="text-align:center; font-size:28px;">
+    {% if sent %}Check your inbox{% else %}Reset your password{% endif %}
+  </h1>
+  <p class="subtitle" style="text-align:center;">
+    {% if sent %}
+      We've sent a secure link to your email. Tap it to create a new password.
+    {% else %}
+      Enter the email associated with your account, and we'll send you a link to reset your password.
+    {% endif %}
+  </p>
+
+  {% if not sent %}
+    <form method="POST" action="{{ url_for('forgot') }}" novalidate>
+      <div class="field {% if error %}error{% endif %}">
+        <input type="email" name="email" id="email" placeholder=" " value="{{ email }}" />
+        <label for="email">Email</label>
+      </div>
+      {% if error %}<p class="field-error">{{ error }}</p>{% endif %}
+
+      <button type="submit" class="btn-primary">Send Reset Link</button>
+    </form>
+  {% else %}
+    <div class="sent-box">
+      <div class="icon">&#9993;</div>
+      <p style="margin-top:8px; font-weight:600;">{{ email }}</p>
+      <p style="margin-top:4px; font-size:12px; color:#5A5F63;">
+        Didn't get it? Check your spam folder or try again in a few minutes.
+      </p>
+    </div>
+  {% endif %}
+
+  <p class="center">
+    <a href="{{ url_for('login') }}" class="snap-link">&larr; Back to Log In</a>
+  </p>
+</div>
+{% endblock %}
